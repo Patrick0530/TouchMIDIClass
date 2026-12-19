@@ -11,7 +11,7 @@
   <h1>水果／導電物 MIDI 鍵盤</h1>
   <p class="lead">用 Seeed XIAO ESP32-S3 把水果、葉子、鋁箔這些導電物變成琴鍵。請用 Chrome 或 Edge 打開這頁。</p>
   <ul class="steps">
-    <li><a href="#s0"><span>00</span>IDE 設定</a></li>
+    <li><a href="#s0"><span>00</span>準備</a></li>
     <li><a href="#s1"><span>01</span>LED 閃</a></li>
     <li><a href="#s2"><span>02</span>看一個數字</a></li>
     <li><a href="#s3"><span>03</span>摸了 LED 亮</a></li>
@@ -20,8 +20,24 @@
     <li><a href="#s6"><span>06</span>MIDI 鍵盤</a></li>
   </ul>
 
-  <h2 id="s0"><span class="num">00</span>Arduino IDE 設定 <span class="dim" style="font-size:20px">只要做一次</span></h2>
+  <h2 id="s0"><span class="num">00</span>準備 <span class="dim" style="font-size:20px">只要做一次</span></h2>
   <div class="card">
+    <h3>1　安裝 Arduino IDE 和 esp32 套件</h3>
+    <ol>
+      <li>到 <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc/en/software</a> 下載 <b>Arduino IDE 2</b>（Windows 選「Windows Win 10 or newer」），安裝後打開。</li>
+      <li>點左邊第二個圖示<b>開發板管理員</b>（下圖 ⑥），搜尋 <code>esp32</code>。</li>
+      <li>找到「<b>esp32 by Espressif Systems</b>」，版本選 <b>3.3.10</b>（測過的版本），按「安裝」。檔案有幾百 MB，要等幾分鐘。</li>
+      <li>搜尋不到的話：<b>檔案 → 偏好設定</b>（File → Preferences），在「額外的開發板管理員網址」（Additional boards manager URLs）貼上<br><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code><br>按確定後再搜尋一次。</li>
+      <li>想要中文介面：同一個偏好設定裡的 Language 改成繁體中文。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>2　認識 Arduino IDE</h3>
+    <img src="img/arduino-ide.svg?v=3" alt="Arduino IDE 2 視窗示意圖：1 驗證、2 上傳、3 開發板與連接埠、4 序列繪圖、5 序列埠監控窗、6 開發板管理員、7 輸出區" style="margin-top:8px">
+    <p style="margin-top:24px">最常用的是 <b>② 上傳</b>和 <b>⑤ 序列埠監控窗</b>。上傳失敗時，看 <b>⑦ 輸出區</b>最後幾行的紅字。</p>
+  </div>
+  <div class="card">
+    <h3>3　選板子、改設定</h3>
     <ol>
       <li>板子用 USB-C 線接上電腦。</li>
       <li><b>工具 → 開發板 → esp32 → XIAO_ESP32S3</b></li>
@@ -46,6 +62,37 @@
     <p style="margin-top:24px">複製程式貼進 Arduino IDE，按「上傳」（→ 箭頭）。LED 一閃一閃就成功了。想換腳位，改程式最上面的 <code>LED_PIN</code>。</p>
   </div>
 
+  <div class="card">
+    <h3>看懂程式</h3>
+    <p>每支 Arduino 程式都有兩塊：<b>setup</b> 開機時做一次，<b>loop</b> 之後一直重複做。</p>
+<pre class="explain">const int LED_PIN = D10;       ← 變數：幫腳位取名字，之後都叫它 LED_PIN
+
+void setup() {                 ← 開機（或按 R）時做「一次」：準備工作
+  pinMode(LED_PIN, OUTPUT);    ←   把這支腳設成「輸出」
+}
+
+void loop() {                  ← 做完 setup 後「一直重複」：主要工作
+  digitalWrite(LED_PIN, HIGH); ←   送電 → LED 亮
+  delay(500);                  ←   等 500 毫秒（0.5 秒）
+  digitalWrite(LED_PIN, LOW);  ←   不送電 → LED 暗
+  delay(500);
+}</pre>
+    <ul style="margin-top:16px">
+      <li>每行指令結尾要加分號 <code>;</code></li>
+      <li><code>//</code> 後面是給人看的註解，板子不會執行</li>
+      <li>大括號 <code>{ }</code> 一定成對</li>
+    </ul>
+    <h3 style="margin-top:32px">之後會用到的指令</h3>
+    <table class="ref">
+      <tr><td>pinMode(腳, OUTPUT)</td><td>把腳設成輸出（要控制 LED 時）</td></tr>
+      <tr><td>digitalWrite(腳, HIGH)</td><td>送電（HIGH）／不送電（LOW）</td></tr>
+      <tr><td>delay(毫秒)</td><td>等一下；1000 毫秒＝1 秒</td></tr>
+      <tr><td>touchRead(腳)</td><td>讀觸控的數字，摸到會變大（STEP 02）</td></tr>
+      <tr><td>Serial.println(數字)</td><td>把數字送到電腦，在序列埠監控窗看（STEP 02）</td></tr>
+      <tr><td>if (條件) { … } else { … }</td><td>條件成立做前面，不成立做後面（STEP 03）</td></tr>
+    </table>
+  </div>
+
   <h2 id="s2"><span class="num">02</span>看一個腳的數字</h2>
   <div class="card" data-sketch="02_touch_read">
     <p>水果／導電物用鱷魚夾線接 <b>D0</b>（下圖 ④），LED 不用拔。上傳後按 Arduino IDE 右上角的<b>放大鏡</b>（序列埠監控窗）看數字，旁邊的波形圖示可以看成曲線。</p>
@@ -56,6 +103,7 @@
   <h2 id="s3"><span class="num">03</span>摸水果／導電物，LED 亮</h2>
   <div class="card" data-sketch="03_touch_led">
     <p>把程式裡的 <code>THRESHOLD</code>（門檻）改成剛剛兩個數字的<b>中間</b>，再上傳。例：沒碰約 30000、摸著約 60000 → 設 45000。</p>
+    <p>程式的邏輯：一直讀數字 → <b>比門檻大嗎？</b> → 是：LED 亮；不是：LED 暗。這就是 <code>if … else</code>。</p>
     <p>LED 一直亮 → 門檻改大；摸了不亮 → 門檻改小。</p>
   </div>
 

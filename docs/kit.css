@@ -78,6 +78,10 @@ td, th { border-bottom: 1px solid var(--line); padding: 12px 32px 12px 0; text-a
 th { color: var(--mute); font-weight: 400; font-size: 16px; }
 td:last-child { font-family: var(--mono); font-size: 18px; color: var(--on); }
 .help { border-color: #4a3020; }
+.card h3 + ol, .card h3 + p { margin-top: 12px; }
+pre.explain { max-height: none; color: var(--text); font-size: 16px; }
+table.ref td:first-child { font-family: var(--mono); font-size: 17px; color: var(--on); white-space: nowrap; }
+table.ref td:last-child { font-family: var(--sans); font-size: 18px; color: var(--text); }
 
 @media (max-width: 640px) {
   main { padding: 24px 16px 64px; }

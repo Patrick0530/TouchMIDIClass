@@ -42,7 +42,8 @@
 ## Arduino IDE 設定（設一次，每支程式都不用再改）
 
 1. 安裝 [Arduino IDE 2](https://www.arduino.cc/en/software)。
-2. 開發板管理員搜尋 `esp32`，安裝「esp32 by Espressif Systems」（3.3.10 測過）。
+2. 開發板管理員（左邊第二個圖示）搜尋 `esp32`，安裝「esp32 by Espressif Systems」，版本選 3.3.10。
+   搜尋不到的話：檔案 → 偏好設定 →「額外的開發板管理員網址」貼上 `https://espressif.github.io/arduino-esp32/package_esp32_index.json`。
 3. **工具 → 開發板 → esp32 → XIAO_ESP32S3**，再把下面四項設好：
 
 | 工具選單 | 要選 |

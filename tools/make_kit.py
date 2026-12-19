@@ -16,7 +16,9 @@ web/        網頁（用 Chrome 或 Edge 打開 web/index.html）
 
 一、準備（只要一次）
 1. 安裝 Arduino IDE 2：https://www.arduino.cc/en/software
-2. 開發板管理員搜尋 esp32，安裝「esp32 by Espressif Systems」（3.3.10 測過）。
+2. 開發板管理員（左邊第二個圖示）搜尋 esp32，安裝「esp32 by Espressif Systems」，版本選 3.3.10。
+   搜尋不到：檔案 → 偏好設定 →「額外的開發板管理員網址」貼上
+   https://espressif.github.io/arduino-esp32/package_esp32_index.json
 3. 板子用 USB-C 線接電腦。Windows 10/11 不用另外裝驅動（不用 CP210x、CH340）。
    第一次插要等幾秒；工具 → 連接埠 一直沒有新的 COM，多半是線只能充電，換一條。
 4. 工具 → 開發板 → esp32 → XIAO_ESP32S3，再把下面四項設好：

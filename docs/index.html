@@ -26,10 +26,12 @@
     <ol>
       <li>到 <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc/en/software</a> 下載 <b>Arduino IDE 2</b>（Windows 選「Windows Win 10 or newer」），安裝後打開。</li>
       <li>點左邊第二個圖示<b>開發板管理員</b>（下圖 ⑥），搜尋 <code>esp32</code>。</li>
-      <li>找到「<b>esp32 by Espressif Systems</b>」，版本選 <b>3.3.10</b>（測過的版本），按「安裝」。要下載約 <b>1.8 GB</b>，大家一起下載會比較久：<b>按了安裝就先讓它跑</b>，不用盯著，等的時候繼續上課。</li>
+      <li>找到「<b>esp32</b> 提供者：<b>Espressif Systems</b>」（<b>不是</b>上面那個「Arduino ESP32 Boards」），<b>版本下拉選單改成 3.3.10</b>（預設是最新版 4.0.0，還沒測過），再按「安裝」。要下載約 <b>1.8 GB</b>，大家一起下載會比較久：<b>按了安裝就先讓它跑</b>，不用盯著，等的時候繼續上課。</li>
       <li>搜尋不到的話：<b>檔案 → 偏好設定</b>（File → Preferences），在「額外的開發板管理員網址」（Additional boards manager URLs）貼上<br><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code><br>按確定後再搜尋一次。</li>
       <li>想要中文介面：同一個偏好設定裡的 Language 改成繁體中文。</li>
     </ol>
+    <img src="img/ide-boards-manager.jpg" alt="Arduino IDE 開發板管理員搜尋 esp32 的畫面：下面那個 esp32 提供者 Espressif Systems 才是要裝的，版本選 3.3.10" style="margin-top:16px">
+    <p class="dim" style="margin-top:8px">截圖這台已經裝好，所以按鈕寫「更新」；第一次裝會寫「安裝」。</p>
   </div>
   <div class="card">
     <h3>2　認識 Arduino IDE</h3>
@@ -40,8 +42,9 @@
     <h3>3　選板子、改設定</h3>
     <ol>
       <li>板子用 USB-C 線接上電腦。</li>
-      <li><b>工具 → 開發板 → esp32 → XIAO_ESP32S3</b></li>
-      <li>下面四個選項照這樣設，之後每支程式都不用再改：
+      <li>按上方的開發板選單 →「選擇其他開發板及連接埠」，搜尋 <code>xiao_esp32s3</code>，選 <b>XIAO_ESP32S3</b>（<b>不要</b>選 XIAO_ESP32S3_PLUS），右邊順便選連接埠，按確定。<br>
+        <img src="img/ide-select-board.jpg" alt="選擇其他開發板及連接埠視窗：搜尋 xiao_esp32s3，選 XIAO_ESP32S3" style="margin-top:12px"></li>
+      <li>打開<b>工具</b>選單，下面四個選項照這樣設。<b>預設值有三個是錯的</b>（USB Mode、Upload Mode、Arduino Runs On），一定要改；改一次就好，之後每支程式都不用再改：
         <table>
           <tr><th>工具選單</th><th>要選</th></tr>
           <tr><td>USB Mode</td><td>USB-OTG (TinyUSB)</td></tr>
@@ -49,6 +52,8 @@
           <tr><td>Upload Mode</td><td>USB-OTG CDC (TinyUSB)</td></tr>
           <tr><td>Arduino Runs On</td><td>Core 0</td></tr>
         </table>
+        <img src="img/ide-tools-menu.jpg" alt="工具選單：滑到 USB Mode 會展開子選單，選 USB-OTG (TinyUSB)。截圖裡是還沒改的預設值" style="margin-top:12px">
+        <p class="dim" style="margin-top:8px">截圖是還沒改的預設值：滑到 USB Mode 會展開子選單，點 USB-OTG (TinyUSB)，其他三項也一樣。</p>
       </li>
       <li><b>工具 → 連接埠</b>：選板子的 COM（拔掉再插回，多出來的那個就是）。</li>
     </ol>

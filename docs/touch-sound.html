@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP 04 摸了出聲</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← 回首頁</a>
+  <div class="step">STEP 04</div>
+  <h1>摸了就出聲</h1>
+  <p class="dim">板子跟 STEP 03 一樣用 03_touch_serial，不用重燒。網頁自己判斷「摸到了沒」，然後發出聲音。</p>
+  <div class="bar">
+    <button class="main" id="connect">連接板子</button>
+    <button id="demo">示範模式</button>
+    <button id="cal" disabled>重新量「沒碰時」</button>
+    <span class="status" id="status">還沒連接</span>
+  </div>
+  <div class="bar">
+    <label>聲音 <select id="sound"></select></label>
+    <label>門檻 <input type="range" id="th" min="2" max="60" value="10"> <b id="thv">10%</b></label>
+    <span class="dim">比沒碰時大這麼多才算摸到。會自己亂響→調大；摸了沒反應→調小</span>
+  </div>
+  <div class="pads" id="pads"></div>
+</main>
+<script src="kit.js"></script>
+<script>
+(() => {
+const touch = new Touch(), held = new Set(), playing = [];
+let stop = null, n = 0;
+$('#sound').innerHTML = Object.keys(SOUNDS).map(k => `<option>${k}</option>`).join('');
+$('#th').oninput = () => $('#thv').textContent = $('#th').value + '%';
+
+function build(count) {
+  n = count;
+  $('#pads').innerHTML = Array.from({ length: n }, (_, i) =>
+    `<div class="pad" data-i="${i}"><div class="name">${PIN_NAMES[i] || 'CH' + i}</div><div class="big">${noteName(NOTES[i % NOTES.length])}</div><div class="sub">–</div></div>`).join('');
+  $('#pads').querySelectorAll('.pad').forEach(p => {
+    const i = +p.dataset.i;
+    p.onpointerdown = () => { unlockAudio(); held.add(i); };
+    p.onpointerup = p.onpointerleave = () => held.delete(i);
+  });
+}
+
+function onRow(row) {
+  if (row.length !== n) build(row.length);
+  const th = +$('#th').value, pct = touch.update(row, th, th * 0.6);
+  $('#pads').querySelectorAll('.pad').forEach((p, i) => {
+    const on = touch.on[i];
+    if (on && !playing[i]) playing[i] = SOUNDS[$('#sound').value](NOTES[i % NOTES.length], i);
+    if (!on && playing[i]) { playing[i](); playing[i] = null; }
+    p.classList.toggle('on', on);
+    p.querySelector('.sub').textContent = (pct[i] >= 0 ? '+' : '') + pct[i].toFixed(0) + '%';
+  });
+}
+
+async function start(fn) {
+  unlockAudio(); await stop?.(); touch.calibrate(); $('#cal').disabled = false; stop = await fn();
+}
+$('#connect').onclick = () => start(async () => {
+  try {
+    const s = await connectSerial(onRow, msg => { $('#status').textContent = msg; $('#status').className = 'status bad'; });
+    $('#status').textContent = '已連接，摸摸看'; $('#status').className = 'status ok';
+    return s;
+  } catch (e) { $('#status').textContent = e.name === 'NotFoundError' ? '沒選到板子' : e.message; $('#status').className = 'status bad'; }
+});
+$('#demo').onclick = () => start(() => { $('#status').textContent = '示範模式：用滑鼠按住方塊'; $('#status').className = 'status'; return demoSource(6, onRow, i => held.has(i)); });
+$('#cal').onclick = () => touch.calibrate();
+})();
+</script>
+</body>
+</html>

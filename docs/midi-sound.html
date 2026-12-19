@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP 05 MIDI 鍵盤</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← 回首頁</a>
+  <div class="step">STEP 05</div>
+  <h1>MIDI 鍵盤</h1>
+  <p class="dim">板子燒 04_touch_midi 之後，電腦會把它當成一台叫 <b>BananaMIDI</b> 的 MIDI 鍵盤。判斷「摸到了沒」改由板子自己做，這頁只負責發聲；換成音樂軟體（GarageBand、Ableton、midi.city）也一樣能彈。</p>
+  <div class="bar">
+    <button class="main" id="go">開始</button>
+    <label>聲音 <select id="sound"></select></label>
+    <span class="status" id="status">按「開始」，瀏覽器問 MIDI 權限時按「允許」</span>
+  </div>
+  <div class="pads" id="pads"></div>
+  <p class="dim" id="devices"></p>
+  <div class="card">
+    <h3>沒聲音的話</h3>
+    <ul>
+      <li>上面顯示「找不到 MIDI 裝置」：板子還沒燒 04，或 USB 線只能充電，換一條線。</li>
+      <li>有找到但摸了沒反應：按一下板子上的 R（RESET），放開後一秒內手不要碰。</li>
+      <li>Arduino 的序列埠監控窗、別的 MIDI 網頁都先關掉，再重新整理這頁。</li>
+      <li>電腦音量、喇叭有沒有開：直接用滑鼠點方塊試試。</li>
+    </ul>
+  </div>
+</main>
+<script src="kit.js"></script>
+<script>
+(() => {
+const playing = new Map();
+$('#sound').innerHTML = Object.keys(SOUNDS).map(k => `<option>${k}</option>`).join('');
+$('#pads').innerHTML = NOTES.map((n, i) =>
+  `<div class="pad" data-n="${n}"><div class="name">D${i}</div><div class="big">${noteName(n)}</div><div class="sub">音符 ${n}</div></div>`).join('');
+
+function noteOn(n) {
+  if (playing.has(n)) noteOff(n);
+  const i = Math.max(0, NOTES.indexOf(n));
+  playing.set(n, SOUNDS[$('#sound').value](n, i));
+  document.querySelector(`.pad[data-n="${n}"]`)?.classList.add('on');
+}
+function noteOff(n) {
+  playing.get(n)?.(); playing.delete(n);
+  document.querySelector(`.pad[data-n="${n}"]`)?.classList.remove('on');
+}
+document.querySelectorAll('.pad').forEach(p => {
+  const n = +p.dataset.n;
+  p.onpointerdown = () => { unlockAudio(); noteOn(n); };
+  p.onpointerup = p.onpointerleave = () => playing.has(n) && noteOff(n);
+});
+
+function onMessage({ data: [st, d1, d2] }) {
+  const cmd = st & 0xf0;
+  if (cmd === 0x90 && d2 > 0) noteOn(d1);
+  else if (cmd === 0x80 || (cmd === 0x90 && d2 === 0)) noteOff(d1);
+}
+function listen(midi) {
+  const ins = [...midi.inputs.values()];
+  ins.forEach(i => i.onmidimessage = onMessage);
+  const names = ins.map(i => i.name);
+  $('#devices').textContent = names.length ? '收聽中：' + names.join('、') : '';
+  const ok = names.some(n => /Banana|TinyUSB|XIAO/i.test(n));
+  $('#status').textContent = ok ? '找到板子了，摸摸看' : names.length ? '有 MIDI 裝置，但不是 BananaMIDI：板子燒好 04 了嗎？' : '找不到 MIDI 裝置';
+  $('#status').className = 'status ' + (ok ? 'ok' : 'bad');
+}
+$('#go').onclick = async () => {
+  unlockAudio();
+  if (!navigator.requestMIDIAccess) { $('#status').textContent = '這個瀏覽器不支援 MIDI，請用 Chrome 或 Edge'; return; }
+  try {
+    const midi = await navigator.requestMIDIAccess();
+    listen(midi);
+    midi.onstatechange = () => listen(midi);           // 板子拔插、重燒後自動接回
+    $('#go').textContent = '已開始';
+    $('#go').disabled = true;
+  } catch { $('#status').textContent = 'MIDI 權限被拒絕了：網址列左邊的圖示 → 網站設定 → MIDI 改成允許，再重新整理'; $('#status').className = 'status bad'; }
+};
+})();
+</script>
+</body>
+</html>

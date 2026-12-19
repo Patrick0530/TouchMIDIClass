@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEP 03 看數字</title>
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← 回首頁</a>
+  <div class="step">STEP 03</div>
+  <h1>看數字：手一摸，數字就跳</h1>
+  <p class="dim">板子要先燒 03_touch_serial（02_touch_led 也可以，只會有一格）。Arduino 的序列埠監控窗要先關掉，不然會搶。</p>
+  <div class="bar">
+    <button class="main" id="connect">連接板子</button>
+    <button id="demo">示範模式</button>
+    <button id="cal" disabled>重新量「沒碰時」</button>
+    <span class="status" id="status">還沒連接</span>
+  </div>
+  <div class="pads" id="pads"></div>
+  <canvas id="chart"></canvas>
+  <p class="dim">上面大字是板子送來的數字；下面小字是「比沒碰時大幾 %」，折線圖畫的也是這個 %。摸到時差多少、放開時回到哪裡，就是下一步門檻要怎麼設的根據。</p>
+</main>
+<script src="kit.js"></script>
+<script>
+(() => {
+const COLORS = ['#FF8A3D', '#35C2B0', '#F2F2F2', '#FFD166', '#7AA2FF', '#FF7AB8', '#FF6B6B', '#C4F05A', '#BDBDBD'];
+const touch = new Touch(), held = new Set(), hist = [];
+let stop = null, n = 0;
+
+function build(count) {
+  n = count;
+  $('#pads').innerHTML = Array.from({ length: n }, (_, i) =>
+    `<div class="pad" data-i="${i}"><div class="name" style="color:${COLORS[i]}">${PIN_NAMES[i] || 'CH' + i}</div><div class="big">–</div><div class="sub">–</div></div>`).join('');
+  $('#pads').querySelectorAll('.pad').forEach(p => {
+    const i = +p.dataset.i;
+    p.onpointerdown = () => held.add(i);
+    p.onpointerup = p.onpointerleave = () => held.delete(i);
+  });
+  hist.length = 0;
+}
+
+function onRow(row) {
+  if (row.length !== n) build(row.length);
+  const pct = touch.update(row, 10, 6);
+  hist.push(pct);
+  if (hist.length > 500) hist.shift();                // 20 ms 一行 × 500 ＝ 10 秒
+  $('#pads').querySelectorAll('.pad').forEach((p, i) => {
+    p.classList.toggle('on', touch.on[i]);
+    p.querySelector('.big').textContent = row[i];
+    p.querySelector('.sub').textContent = (pct[i] >= 0 ? '+' : '') + pct[i].toFixed(1) + '%';
+  });
+}
+
+function draw() {
+  const c = $('#chart'), g = c.getContext('2d'), w = c.width = c.clientWidth * devicePixelRatio, h = c.height = c.clientHeight * devicePixelRatio;
+  const top = Math.max(30, ...hist.flat()) * 1.1, y = v => h - 24 * devicePixelRatio - (Math.max(-5, v) + 5) / (top + 5) * (h - 40 * devicePixelRatio);
+  g.font = `${14 * devicePixelRatio}px Consolas, monospace`; g.fillStyle = '#8C8C8C'; g.strokeStyle = '#2E2E2E';
+  for (const v of [0, 10, 25, 50, 100, 200].filter(v => v < top)) {
+    g.beginPath(); g.moveTo(0, y(v)); g.lineTo(w, y(v)); g.stroke(); g.fillText(v + '%', 8, y(v) - 4);
+  }
+  for (let i = 0; i < n; i++) {
+    g.strokeStyle = COLORS[i]; g.lineWidth = 2 * devicePixelRatio; g.beginPath();
+    hist.forEach((r, k) => { const x = w - (hist.length - k) * w / 500; k ? g.lineTo(x, y(r[i])) : g.moveTo(x, y(r[i])); });
+    g.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+async function start(fn) {
+  await stop?.(); touch.calibrate(); $('#cal').disabled = false; stop = await fn();
+}
+$('#connect').onclick = () => start(async () => {
+  try {
+    const s = await connectSerial(onRow, msg => { $('#status').textContent = msg; $('#status').className = 'status bad'; });
+    $('#status').textContent = '已連接，手先不要碰'; $('#status').className = 'status ok';
+    setTimeout(() => $('#status').textContent = '已連接，摸摸看', 1000);
+    return s;
+  } catch (e) { $('#status').textContent = e.name === 'NotFoundError' ? '沒選到板子' : e.message; $('#status').className = 'status bad'; }
+});
+$('#demo').onclick = () => start(() => { $('#status').textContent = '示範模式：用滑鼠按住方塊'; $('#status').className = 'status'; return demoSource(6, onRow, i => held.has(i)); });
+$('#cal').onclick = () => touch.calibrate();
+})();
+</script>
+</body>
+</html>

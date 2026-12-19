@@ -1,0 +1,71 @@
+# 打包學員材料：python tools/make_kit.py [另存一份的資料夾…]
+# 產生 dist/TouchMIDI-kit.zip：firmware/（Arduino 專案）、web/（網頁，雙擊就能開）、README.txt
+# web/arduino/sketches.js 是給 file:// 開網頁時用的（瀏覽器不准 fetch 本機檔），只放在 zip 裡，不進 repo
+import json, shutil, sys, zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS, OUT = ROOT / 'docs', ROOT / 'dist' / 'TouchMIDI-kit.zip'
+TOP = 'TouchMIDI-kit'
+
+README = """香蕉 MIDI 鍵盤：學員材料
+==========================
+
+firmware/   四支 Arduino 程式，每個資料夾就是一個專案
+web/        網頁（用 Chrome 或 Edge 打開 web/index.html）
+
+一、準備（只要一次）
+1. 安裝 Arduino IDE 2：https://www.arduino.cc/en/software
+2. 開發板管理員搜尋 esp32，安裝「esp32 by Espressif Systems」（3.3.10 測過）。
+3. 板子用 USB-C 線接電腦。Windows 10/11 不用另外裝驅動（不用 CP210x、CH340）。
+   第一次插要等幾秒；工具 → 連接埠 一直沒有新的 COM，多半是線只能充電，換一條。
+4. 工具 → 開發板 → esp32 → XIAO_ESP32S3，再把下面四項設好：
+     USB Mode          USB-OTG (TinyUSB)
+     USB CDC On Boot   Enabled
+     Upload Mode       USB-OTG CDC (TinyUSB)
+     Arduino Runs On   Core 0
+5. 工具 → 連接埠：選板子的 COM（拔掉再插回，多出來的那個就是）。
+
+二、燒錄
+檔案 → 開啟 → firmware/01_blink/01_blink.ino → 按上傳（→ 箭頭）。板子上的小燈閃就成功了。
+依序：
+  01_blink         小燈閃
+  02_touch_led     摸香蕉 LED 亮（D0 接香蕉；D10 → 100 Ω → LED 長腳，短腳 → GND）
+  03_touch_serial  看數字、摸了出聲（配網頁 STEP 03、04）
+  04_touch_midi    MIDI 鍵盤，電腦會看到 BananaMIDI（配網頁 STEP 05）
+燒不進去：按住 B（BOOT）→ 按一下 R（RESET）→ 放開 B，重選連接埠再上傳，上傳完按一下 R。
+
+三、網頁
+用 Chrome 或 Edge 打開 web/index.html（預設瀏覽器不是的話：右鍵 → 開啟檔案 → Chrome）。
+每一頁都有「示範模式」，沒接板子也能點點看。
+連板子的頁面（STEP 03、04）要先關掉 Arduino 的序列埠監控窗，不然會搶。
+"""
+
+def write_sketches(arduino_dir):
+    """把 .ino 包成 sketches.js（file:// 開網頁時 index.html 讀這個）"""
+    sketches = {p.stem: p.read_text(encoding='utf-8') for p in sorted((DOCS / 'arduino').glob('*/*.ino'))}
+    (arduino_dir / 'sketches.js').write_text(
+        '// 由 tools/make_kit.py 從 .ino 產生，給 file:// 開網頁用\nwindow.SKETCHES = ' + json.dumps(sketches, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
+    return sketches
+
+def build():
+    tmp = ROOT / 'dist' / TOP
+    shutil.rmtree(tmp, ignore_errors=True)
+    shutil.copytree(DOCS, tmp / 'web')
+    shutil.copytree(DOCS / 'arduino', tmp / 'firmware')
+    sketches = write_sketches(tmp / 'web' / 'arduino')
+    (tmp / 'README.txt').write_text(README.replace('\n', '\r\n'), encoding='utf-8-sig')
+    OUT.unlink(missing_ok=True)
+    with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(tmp.rglob('*')):
+            if f.is_file():
+                z.write(f, f.relative_to(tmp.parent).as_posix())
+    assert set(sketches) == {'01_blink', '02_touch_led', '03_touch_serial', '04_touch_midi'}, sketches.keys()
+    return tmp
+
+if __name__ == '__main__':
+    print(build())
+    for d in sys.argv[1:]:
+        Path(d).mkdir(parents=True, exist_ok=True)
+        print(shutil.copy2(OUT, d))
+    print(OUT, OUT.stat().st_size, 'bytes')

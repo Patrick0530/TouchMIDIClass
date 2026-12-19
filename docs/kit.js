@@ -123,10 +123,11 @@ function drum(i) {
   return () => {};
 }
 
+// 聲音用波形命名，不叫樂器名（聽起來不像真的樂器）
 const SOUNDS = {
-  '鋼琴': n => tone(n, { type: 'triangle', attack: 0.005, decay: 0.4, sustain: 0.15, release: 0.5, vol: 0.5, sub: true }),
-  '風琴': n => tone(n, { type: 'square', attack: 0.02, decay: 0.1, sustain: 0.6, release: 0.15, vol: 0.12 }),
-  '合成器': n => tone(n, { type: 'sawtooth', attack: 0.01, decay: 0.3, sustain: 0.5, release: 0.4, vol: 0.12, detune: 12 }),
-  '鐘聲': n => tone(n + 12, { type: 'sine', attack: 0.002, decay: 0.8, sustain: 0, release: 1.2, vol: 0.5 }),
-  '鼓組': (n, i) => drum(i),
+  '三角波': n => tone(n, { type: 'triangle', attack: 0.005, decay: 0.4, sustain: 0.15, release: 0.5, vol: 0.5, sub: true }),
+  '方波': n => tone(n, { type: 'square', attack: 0.02, decay: 0.1, sustain: 0.6, release: 0.15, vol: 0.12 }),
+  '鋸齒波': n => tone(n, { type: 'sawtooth', attack: 0.01, decay: 0.3, sustain: 0.5, release: 0.4, vol: 0.12, detune: 12 }),
+  '正弦波': n => tone(n + 12, { type: 'sine', attack: 0.002, decay: 0.8, sustain: 0, release: 1.2, vol: 0.5 }),
+  '打擊聲': (n, i) => drum(i),
 };

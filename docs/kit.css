@@ -89,3 +89,10 @@ table.ref td:last-child { font-family: var(--sans); font-size: 18px; color: var(
   h2 { font-size: 26px; line-height: 34px; margin-top: 56px; }
   .card { padding: 20px; }
 }
+
+/* MIDI 音符對照表：橘色＝程式預設用的音，灰色＝黑鍵 */
+.notes-wrap { overflow-x: auto; }
+table.notes td, table.notes th { padding: 10px 0; text-align: center; min-width: 52px; font-family: var(--mono); font-size: 17px; color: var(--text); }
+table.notes th { text-align: left; min-width: 88px; font-family: var(--sans); color: var(--mute); padding-right: 16px; }
+table.notes td.blk { color: var(--mute); }
+table.notes td.use { color: var(--on); font-weight: 700; }

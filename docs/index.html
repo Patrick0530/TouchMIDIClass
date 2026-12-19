@@ -127,6 +127,15 @@ void loop() {                  ← 做完 setup 後「一直重複」：主要�
     <p>上傳後打開 <a href="midi-sound.html">MIDI 網頁</a>，按「開始」。電腦會看到一台叫 <b>TouchMIDI</b> 的鍵盤：
       D0–D5 是 Do Re Mi Sol La 高音Do。想換音，改程式裡的 <code>NOTES</code>。</p>
     <p>彈得出聲之後，按網頁上的「到 midi.city 彈彈看」，換更多樂器。</p>
+    <h3 style="margin-top:32px">音符號碼是什麼</h3>
+    <p>MIDI 不傳聲音，只傳「按了第幾號鍵」。號碼和音的對照：</p>
+    <div class="notes-wrap"><table class="notes"><tr><th>唱名</th><td class="use">Do</td><td class="blk"></td><td class="use">Re</td><td class="blk"></td><td class="use">Mi</td><td class="">Fa</td><td class="blk"></td><td class="use">Sol</td><td class="blk"></td><td class="use">La</td><td class="blk"></td><td class="">Si</td><td class="use">高Do</td></tr><tr><th>音名</th><td class="use">C4</td><td class="blk">C♯4</td><td class="use">D4</td><td class="blk">D♯4</td><td class="use">E4</td><td class="">F4</td><td class="blk">F♯4</td><td class="use">G4</td><td class="blk">G♯4</td><td class="use">A4</td><td class="blk">A♯4</td><td class="">B4</td><td class="use">C5</td></tr><tr><th>音符號碼</th><td class="use">60</td><td class="blk">61</td><td class="use">62</td><td class="blk">63</td><td class="use">64</td><td class="">65</td><td class="blk">66</td><td class="use">67</td><td class="blk">68</td><td class="use">69</td><td class="blk">70</td><td class="">71</td><td class="use">72</td></tr></table></div>
+    <ul>
+      <li>橘色是程式預設用的 6 個音：<code>60 62 64 67 69 72</code>（Do Re Mi Sol La 高Do）。少了 Fa 和 Si，叫「五聲音階」，怎麼亂按都好聽。</li>
+      <li><b>差 1 是半音</b>（鋼琴上緊鄰的黑白鍵），<b>差 12 是高八度</b>：60 是中央 Do，72 是高八度的 Do，48 是低八度。</li>
+      <li>想換音就改程式最上面的 <code>NOTES</code>。例：整組低八度 → 每個減 12；要 Do Re Mi Fa Sol La → <code>60, 62, 64, 65, 67, 69</code>。</li>
+      <li>有些軟體（例如 GarageBand、Ableton）把 60 叫 C3，名字差一號，但號碼一樣是 60。</li>
+    </ul>
   </div>
 
   <h2 id="help"><span class="num">?</span>燒不進去？</h2>

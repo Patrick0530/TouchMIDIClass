@@ -2,12 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>觸碰自然 玩轉科技：水果／導電物 MIDI 鍵盤</title>
+<title>水果／導電物 MIDI 鍵盤：XIAO ESP32-S3 觸控教學</title>
 <link rel="stylesheet" href="kit.css">
 </head>
 <body>
 <main>
-  <div class="eyebrow">觸碰自然 玩轉科技</div>
+  <div class="eyebrow">XIAO ESP32-S3 × 觸控 × MIDI</div>
   <h1>水果／導電物 MIDI 鍵盤</h1>
   <p class="lead">用 Seeed XIAO ESP32-S3 把水果、葉子、鋁箔這些導電物變成琴鍵。請用 Chrome 或 Edge 打開這頁。</p>
   <ul class="steps">
@@ -26,7 +26,7 @@
     <ol>
       <li>到 <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc/en/software</a> 下載 <b>Arduino IDE 2</b>（Windows 選「Windows Win 10 or newer」），安裝後打開。</li>
       <li>點左邊第二個圖示<b>開發板管理員</b>（下圖 ⑥），搜尋 <code>esp32</code>。</li>
-      <li>找到「<b>esp32</b> 提供者：<b>Espressif Systems</b>」（<b>不是</b>上面那個「Arduino ESP32 Boards」），<b>版本下拉選單改成 3.3.10</b>（預設是最新版 4.0.0，還沒測過），再按「安裝」。要下載約 <b>1.8 GB</b>，大家一起下載會比較久：<b>按了安裝就先讓它跑</b>，不用盯著，等的時候繼續上課。</li>
+      <li>找到「<b>esp32</b> 提供者：<b>Espressif Systems</b>」（<b>不是</b>上面那個「Arduino ESP32 Boards」），<b>版本下拉選單改成 3.3.10</b>（預設是最新版 4.0.0，還沒測過），再按「安裝」。要下載約 <b>1.8 GB</b>，網路慢的話要等一陣子：<b>按了安裝就先讓它跑</b>，不用盯著，等的時候可以先看下面的介紹。</li>
       <li>搜尋不到的話：<b>檔案 → 偏好設定</b>（File → Preferences），在「額外的開發板管理員網址」（Additional boards manager URLs）貼上<br><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code><br>按確定後再搜尋一次。</li>
       <li>想要中文介面：同一個偏好設定裡的 Language 改成繁體中文。</li>
     </ol>

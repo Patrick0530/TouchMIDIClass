@@ -2,15 +2,15 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STEP 05 MIDI 鍵盤</title>
+<title>STEP 06 MIDI 鍵盤</title>
 <link rel="stylesheet" href="kit.css">
 </head>
 <body>
 <main>
   <a class="back" href="index.html">← 回首頁</a>
-  <div class="step">STEP 05</div>
+  <div class="step">STEP 06</div>
   <h1>MIDI 鍵盤</h1>
-  <p class="dim">板子燒 04_touch_midi 之後，電腦會把它當成一台叫 <b>BananaMIDI</b> 的 MIDI 鍵盤。判斷「摸到了沒」改由板子自己做，這頁只負責發聲；換成音樂軟體（GarageBand、Ableton、midi.city）也一樣能彈。</p>
+  <p class="dim">板子燒 05_touch_midi 之後，電腦會把它當成一台叫 <b>BananaMIDI</b> 的 MIDI 鍵盤。判斷「摸到了沒」改由板子自己做，這頁只負責發聲；換成音樂軟體（GarageBand、Ableton、midi.city）也一樣能彈。</p>
   <div class="bar">
     <button class="main" id="go">開始</button>
     <label>聲音 <select id="sound"></select></label>
@@ -21,7 +21,7 @@
   <div class="card">
     <h3>沒聲音的話</h3>
     <ul>
-      <li>上面顯示「找不到 MIDI 裝置」：板子還沒燒 04，或 USB 線只能充電，換一條線。</li>
+      <li>上面顯示「找不到 MIDI 裝置」：板子還沒燒 05_touch_midi，或 USB 線只能充電，換一條線。</li>
       <li>有找到但摸了沒反應：按一下板子上的 R（RESET），放開後一秒內手不要碰。</li>
       <li>Arduino 的序列埠監控窗、別的 MIDI 網頁都先關掉，再重新整理這頁。</li>
       <li>電腦音量、喇叭有沒有開：直接用滑鼠點方塊試試。</li>
@@ -63,7 +63,7 @@ function listen(midi) {
   const names = ins.map(i => i.name);
   $('#devices').textContent = names.length ? '收聽中：' + names.join('、') : '';
   const ok = names.some(n => /Banana|TinyUSB|XIAO/i.test(n));
-  $('#status').textContent = ok ? '找到板子了，摸摸看' : names.length ? '有 MIDI 裝置，但不是 BananaMIDI：板子燒好 04 了嗎？' : '找不到 MIDI 裝置';
+  $('#status').textContent = ok ? '找到板子了，摸摸看' : names.length ? '有 MIDI 裝置，但不是 BananaMIDI：板子燒好 05_touch_midi 了嗎？' : '找不到 MIDI 裝置';
   $('#status').className = 'status ' + (ok ? 'ok' : 'bad');
 }
 $('#go').onclick = async () => {

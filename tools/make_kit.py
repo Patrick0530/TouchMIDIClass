@@ -11,7 +11,7 @@ TOP = 'TouchMIDI-kit'
 README = """香蕉 MIDI 鍵盤：學員材料
 ==========================
 
-firmware/   四支 Arduino 程式，每個資料夾就是一個專案
+firmware/   五支 Arduino 程式，每個資料夾就是一個專案
 web/        網頁（用 Chrome 或 Edge 打開 web/index.html）
 
 一、準備（只要一次）
@@ -27,18 +27,20 @@ web/        網頁（用 Chrome 或 Edge 打開 web/index.html）
 5. 工具 → 連接埠：選板子的 COM（拔掉再插回，多出來的那個就是）。
 
 二、燒錄
-檔案 → 開啟 → firmware/01_blink/01_blink.ino → 按上傳（→ 箭頭）。板子上的小燈閃就成功了。
+檔案 → 開啟 → firmware/01_blink/01_blink.ino → 按上傳（→ 箭頭）。LED 閃就成功了。
 依序：
-  01_blink         小燈閃
-  02_touch_led     摸香蕉 LED 亮（D0 接香蕉；D10 → 100 Ω → LED 長腳，短腳 → GND）
-  03_touch_serial  看數字、摸了出聲（配網頁 STEP 03、04）
-  04_touch_midi    MIDI 鍵盤，電腦會看到 BananaMIDI（配網頁 STEP 05）
+  01_blink         LED 閃（D10 → 100 Ω → LED 長腳，短腳 → GND）
+  02_touch_read    看一個腳的數字（D0 接香蕉，開序列埠監控窗）
+  03_touch_led     摸香蕉 LED 亮（THRESHOLD 改成 02 量到的中間值）
+  04_touch_serial  看六個數字、摸了出聲（配網頁 STEP 04、05）
+  05_touch_midi    MIDI 鍵盤，電腦會看到 BananaMIDI（配網頁 STEP 06）
 燒不進去：按住 B（BOOT）→ 按一下 R（RESET）→ 放開 B，重選連接埠再上傳，上傳完按一下 R。
+板子在跑觸控程式時有時不會自動進燒錄模式，每次都卡就每次用 B＋R，這是正常的。
 
 三、網頁
 用 Chrome 或 Edge 打開 web/index.html（預設瀏覽器不是的話：右鍵 → 開啟檔案 → Chrome）。
 每一頁都有「示範模式」，沒接板子也能點點看。
-連板子的頁面（STEP 03、04）要先關掉 Arduino 的序列埠監控窗，不然會搶。
+連板子的頁面（STEP 04、05）要先關掉 Arduino 的序列埠監控窗，不然會搶。
 """
 
 def write_sketches(arduino_dir):
@@ -60,7 +62,7 @@ def build():
         for f in sorted(tmp.rglob('*')):
             if f.is_file():
                 z.write(f, f.relative_to(tmp.parent).as_posix())
-    assert set(sketches) == {'01_blink', '02_touch_led', '03_touch_serial', '04_touch_midi'}, sketches.keys()
+    assert set(sketches) == {'01_blink', '02_touch_read', '03_touch_led', '04_touch_serial', '05_touch_midi'}, sketches.keys()
     return tmp
 
 if __name__ == '__main__':

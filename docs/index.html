@@ -12,11 +12,12 @@
   <p class="lead">用 Seeed XIAO ESP32-S3 把香蕉、葉子、鋁箔變成琴鍵。請用 Chrome 或 Edge 打開這頁。</p>
   <ul class="steps">
     <li><a href="#s0"><span>00</span>IDE 設定</a></li>
-    <li><a href="#s1"><span>01</span>小燈閃</a></li>
-    <li><a href="#s2"><span>02</span>LED 亮</a></li>
-    <li><a href="#s3"><span>03</span>看數字</a></li>
-    <li><a href="#s4"><span>04</span>摸了出聲</a></li>
-    <li><a href="#s5"><span>05</span>MIDI 鍵盤</a></li>
+    <li><a href="#s1"><span>01</span>LED 閃</a></li>
+    <li><a href="#s2"><span>02</span>看一個數字</a></li>
+    <li><a href="#s3"><span>03</span>摸了 LED 亮</a></li>
+    <li><a href="#s4"><span>04</span>看六個數字</a></li>
+    <li><a href="#s5"><span>05</span>摸了出聲</a></li>
+    <li><a href="#s6"><span>06</span>MIDI 鍵盤</a></li>
   </ul>
 
   <h2 id="s0"><span class="num">00</span>Arduino IDE 設定 <span class="dim" style="font-size:20px">只要做一次</span></h2>
@@ -24,7 +25,7 @@
     <ol>
       <li>板子用 USB-C 線接上電腦。</li>
       <li><b>工具 → 開發板 → esp32 → XIAO_ESP32S3</b></li>
-      <li>下面四個選項照這樣設，之後四支程式都不用再改：
+      <li>下面四個選項照這樣設，之後每支程式都不用再改：
         <table>
           <tr><th>工具選單</th><th>要選</th></tr>
           <tr><td>USB Mode</td><td>USB-OTG (TinyUSB)</td></tr>
@@ -37,30 +38,38 @@
     </ol>
   </div>
 
-  <h2 id="s1"><span class="num">01</span>第一次燒錄：小燈閃</h2>
+  <h2 id="s1"><span class="num">01</span>第一次燒錄：LED 閃</h2>
   <div class="card" data-sketch="01_blink">
-    <p>複製程式貼進 Arduino IDE，按「上傳」（→ 箭頭）。板子上的橘色小燈一閃一閃就成功了。</p>
-  </div>
-
-  <h2 id="s2"><span class="num">02</span>摸香蕉，LED 亮</h2>
-  <div class="card" data-sketch="02_touch_led">
-    <p>香蕉用鱷魚夾線接 <b>D0</b>；LED 長腳串一顆 <b>100 Ω 電阻</b>接 <b>D10</b>，短腳接 <b>GND</b>（USB 朝上時右排第 2 格）。插反只是不亮，轉過來就好。上傳後按一下板子上的 <b>R</b>，放開後半秒手不要碰。</p>
+    <p>照下面的圖把 LED 接到 <b>D10</b>：D10 那排插 <b>100 Ω 電阻</b>，LED 長腳跟電阻同排，短腳接回 <b>GND</b>（USB 朝上時右排第 2 格）。插反只是不亮，轉過來就好。</p>
+    <p>複製程式貼進 Arduino IDE，按「上傳」（→ 箭頭）。LED 一閃一閃就成功了。想換腳位，改程式最上面的 <code>LED_PIN</code>。</p>
     <img src="img/breadboard-basics.svg" alt="麵包板內部：同一排五個孔相通，中間的溝左右不通">
     <img src="img/breadboard-led.svg" alt="麵包板接法：D10 那排接電阻到空排，LED 長腳同排、短腳下一排，跳線接回 GND，D0 接香蕉">
   </div>
 
-  <h2 id="s3"><span class="num">03</span>看數字</h2>
-  <div class="card" data-sketch="03_touch_serial">
-    <p>素材接 <b>D0–D5</b>（沒接的也沒關係）。上傳後打開 <a href="touch-scope.html">看數字網頁</a>，按「連接板子」。</p>
+  <h2 id="s2"><span class="num">02</span>看一個腳的數字</h2>
+  <div class="card" data-sketch="02_touch_read">
+    <p>香蕉用鱷魚夾線接 <b>D0</b>（上面圖裡的 ④）。上傳後按 Arduino IDE 右上角的<b>放大鏡</b>（序列埠監控窗）看數字，旁邊的波形圖示可以看成曲線。</p>
+    <p>記下兩個數字：<b>手沒碰時</b>大約多少、<b>摸著香蕉時</b>變成多少。下一步要用。</p>
   </div>
 
-  <h2 id="s4"><span class="num">04</span>摸了出聲</h2>
+  <h2 id="s3"><span class="num">03</span>摸香蕉，LED 亮</h2>
+  <div class="card" data-sketch="03_touch_led">
+    <p>把程式裡的 <code>THRESHOLD</code>（門檻）改成剛剛兩個數字的<b>中間</b>，再上傳。例：沒碰約 30000、摸著約 60000 → 設 45000。</p>
+    <p>LED 一直亮 → 門檻改大；摸了不亮 → 門檻改小。</p>
+  </div>
+
+  <h2 id="s4"><span class="num">04</span>看六個數字</h2>
+  <div class="card" data-sketch="04_touch_serial">
+    <p>素材接 <b>D0–D5</b>（沒接的也沒關係）。上傳後先關掉序列埠監控窗，打開 <a href="touch-scope.html">看數字網頁</a>，按「連接板子」。</p>
+  </div>
+
+  <h2 id="s5"><span class="num">05</span>摸了出聲</h2>
   <div class="card">
     <p>板子不用重燒。打開 <a href="touch-sound.html">出聲網頁</a>，按「連接板子」，換換看聲音、調調看門檻。</p>
   </div>
 
-  <h2 id="s5"><span class="num">05</span>MIDI 鍵盤</h2>
-  <div class="card" data-sketch="04_touch_midi">
+  <h2 id="s6"><span class="num">06</span>MIDI 鍵盤</h2>
+  <div class="card" data-sketch="05_touch_midi">
     <p>上傳後打開 <a href="midi-sound.html">MIDI 網頁</a>，按「開始」。電腦會看到一台叫 <b>BananaMIDI</b> 的鍵盤：
       D0–D5 是 Do Re Mi Sol La 高音Do。想換音，改程式裡的 <code>NOTES</code>。</p>
   </div>
@@ -72,6 +81,7 @@
       <li>換一條 USB 線（有些線只能充電）。</li>
       <li>還是不行：<b>按住板子上的 B（BOOT）不放 → 按一下 R（RESET）→ 放開 B</b>，
         在「工具 → 連接埠」重選新出現的 COM，再按上傳。上傳完按一下 R。</li>
+      <li>板子在跑摸香蕉的程式時，有時候不會自動進燒錄模式。從 STEP 02 之後如果每次都卡住，就每次都用上面的 B＋R 上傳，這是正常的。</li>
     </ol>
   </div>
 </main>
@@ -94,7 +104,7 @@ document.querySelectorAll('[data-sketch]').forEach(async card => {
   bar.innerHTML = `<button class="main">複製程式</button><a class="btn" href="${url}" download>下載 ${name}.ino</a>`;
   card.append(bar, pre);
   try {
-    const code = location.protocol === 'file:' ? await sketchFromZip(name) : await (await fetch(url)).text();
+    const code = location.protocol === 'file:' ? await sketchFromZip(name) : await (await fetch(url, { cache: 'no-cache' })).text();
     pre.textContent = code;
     bar.querySelector('button').onclick = async e => {
       await navigator.clipboard.writeText(code);

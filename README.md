@@ -13,7 +13,7 @@
 
 按右上角綠色的 **Code → Download ZIP**，解壓縮後：
 
-- **網頁**：用 Chrome 或 Edge 打開 `docs/index.html`，跟著 00–05 一步一步做。
+- **網頁**：用 Chrome 或 Edge 打開 `docs/index.html`，跟著 00–06 一步一步做。
 - **程式**：`docs/arduino/` 底下每個資料夾都是一個 Arduino 專案，用 Arduino IDE 打開裡面的 `.ino`。
 
 ## 步驟
@@ -21,11 +21,12 @@
 | 步驟 | 程式 | 網頁 |
 |---|---|---|
 | 00 Arduino IDE 設定 | | `index.html` |
-| 01 第一次燒錄：小燈閃 | `01_blink` | |
-| 02 摸香蕉，LED 亮 | `02_touch_led` | |
-| 03 看數字 | `03_touch_serial` | `touch-scope.html` |
-| 04 摸了出聲 | `03_touch_serial`（不用重燒） | `touch-sound.html` |
-| 05 MIDI 鍵盤 | `04_touch_midi` | `midi-sound.html` |
+| 01 第一次燒錄：LED 閃 | `01_blink` | |
+| 02 看一個腳的數字 | `02_touch_read` | Arduino 序列埠監控窗 |
+| 03 摸香蕉，LED 亮（自己設門檻） | `03_touch_led` | |
+| 04 看六個數字 | `04_touch_serial` | `touch-scope.html` |
+| 05 摸了出聲 | `04_touch_serial`（不用重燒） | `touch-sound.html` |
+| 06 MIDI 鍵盤 | `05_touch_midi` | `midi-sound.html` |
 
 每個網頁都有「示範模式」，沒接板子也能點點看。網頁要用 Chrome 或 Edge（需要 Web Serial、Web MIDI）。
 
@@ -38,7 +39,7 @@
 - 5mm LED 一顆＋100 Ω 1/4 W 電阻一顆（棕黑棕金）
 - 香蕉、葉子、鋁箔，或任何會導電的東西
 
-## Arduino IDE 設定（設一次，四支程式都不用再改）
+## Arduino IDE 設定（設一次，每支程式都不用再改）
 
 1. 安裝 [Arduino IDE 2](https://www.arduino.cc/en/software)。
 2. 開發板管理員搜尋 `esp32`，安裝「esp32 by Espressif Systems」（3.3.10 測過）。
@@ -56,17 +57,18 @@ Upload Mode 和 Core 0 沒設好的話，重燒時會找不到 COM，MIDI 用久
 ## 接法
 
 - 觸控腳：D0–D5 接素材（這塊板子能觸控的腳是 D0–D5、D8–D10）。
-- STEP 02 的 LED：D10 → 100 Ω 電阻 → LED 長腳，LED 短腳 → GND（USB 朝上時右排第 2 格）。插反只是不亮，轉過來就好。
+- LED（STEP 01、03）：D10 → 100 Ω 電阻 → LED 長腳，LED 短腳 → GND（USB 朝上時右排第 2 格）。插反只是不亮，轉過來就好。
   麵包板接法見 `docs/img/breadboard-led.svg`。
 - MIDI：裝置名稱 `BananaMIDI`，D0–D5 是 Do Re Mi Sol La 高音Do（音符 60 62 64 67 69 72），channel 1。
-- 判斷摸到：比沒碰時大 10% 算摸到。按 RESET 後的半秒手不要碰，板子在量「沒碰時」的數字。
+- 判斷摸到：STEP 03 用自己量到的門檻（`THRESHOLD`）；STEP 04 之後的網頁和 MIDI 程式自動量「沒碰時」，比它大 10% 算摸到。按 RESET 後的一秒手不要碰。
 
 ## 燒不進去？
 
 - Windows 10/11、Mac 都不用另外裝驅動（不用 CP210x、CH340）。第一次插上要等幾秒。
 - 「工具 → 連接埠」一直沒有新的 COM：多半是線只能充電，換一條。
 - 還是不行：**按住 B（BOOT）→ 按一下 R（RESET）→ 放開 B**，重選連接埠再上傳，上傳完按一下 R。
-- 連板子的網頁（STEP 03、04）要先關掉 Arduino 的序列埠監控窗，不然會搶。
+- 板子在跑觸控程式時，有時候不會自動進燒錄模式；每次都卡就每次用 B＋R 上傳。
+- 連板子的網頁（STEP 04、05）要先關掉 Arduino 的序列埠監控窗，不然會搶。
 
 ## 打包
 

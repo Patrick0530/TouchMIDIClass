@@ -1,4 +1,4 @@
-// 04 變成 MIDI 鍵盤：摸素材 = 按琴鍵，電腦上看到的名字是 BananaMIDI
+// 05 變成 MIDI 鍵盤：摸素材 = 按琴鍵，電腦上看到的名字是 BananaMIDI
 // 素材接 D0–D5。按 RESET 後的一秒手不要碰（在量沒碰時的數字）
 
 #if ARDUINO_USB_MODE

@@ -74,3 +74,7 @@ Upload Mode 和 Core 0 沒設好的話，重燒時會找不到 COM，MIDI 用久
 ## 打包
 
 `python tools/make_kit.py` 會產生 `dist/TouchMIDI-kit.zip`（firmware、web、README.txt），方便發給學員。
+
+## 授權
+
+MIT License，見 [LICENSE](LICENSE)。可以自由使用、修改、拿去開課，保留版權聲明就好。

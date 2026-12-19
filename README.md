@@ -59,7 +59,7 @@ Upload Mode 和 Core 0 沒設好的話，重燒時會找不到 COM，MIDI 用久
 - 觸控腳：D0–D5 接素材（這塊板子能觸控的腳是 D0–D5、D8–D10）。
 - LED（STEP 01、03）：D10 → 100 Ω 電阻 → LED 長腳，LED 短腳 → GND（USB 朝上時右排第 2 格）。插反只是不亮，轉過來就好。
   麵包板接法見 `docs/img/breadboard-led.svg`（LED）、`breadboard-touch.svg`（加上 D0 的鱷魚夾線）。
-- MIDI：裝置名稱 `BananaMIDI`，D0–D5 是 Do Re Mi Sol La 高音Do（音符 60 62 64 67 69 72），channel 1。
+- MIDI：裝置名稱 `TouchMIDI`，D0–D5 是 Do Re Mi Sol La 高音Do（音符 60 62 64 67 69 72），channel 1。
 - 判斷摸到：STEP 03 用自己量到的門檻（`THRESHOLD`）；STEP 04 之後的網頁和 MIDI 程式自動量「沒碰時」，比它大 10% 算摸到。按 RESET 後的一秒手不要碰。
 
 ## 燒不進去？

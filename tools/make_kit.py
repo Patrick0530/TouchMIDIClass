@@ -33,7 +33,7 @@ web/        網頁（用 Chrome 或 Edge 打開 web/index.html）
   02_touch_read    看一個腳的數字（D0 接水果／導電物，開序列埠監控窗）
   03_touch_led     摸水果／導電物 LED 亮（THRESHOLD 改成 02 量到的中間值）
   04_touch_serial  看六個數字、摸了出聲（配網頁 STEP 04、05）
-  05_touch_midi    MIDI 鍵盤，電腦會看到 BananaMIDI（配網頁 STEP 06）
+  05_touch_midi    MIDI 鍵盤，電腦會看到 TouchMIDI（配網頁 STEP 06）
 燒不進去：按住 B（BOOT）→ 按一下 R（RESET）→ 放開 B，重選連接埠再上傳，上傳完按一下 R。
 板子在跑觸控程式時有時不會自動進燒錄模式，每次都卡就每次用 B＋R，這是正常的。
 

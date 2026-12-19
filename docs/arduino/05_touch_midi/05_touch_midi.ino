@@ -1,4 +1,4 @@
-// 05 變成 MIDI 鍵盤：摸素材 = 按琴鍵，電腦上看到的名字是 BananaMIDI
+// 05 變成 MIDI 鍵盤：摸素材 = 按琴鍵，電腦上看到的名字是 TouchMIDI
 // 素材接 D0–D5。按 RESET 後的一秒手不要碰（在量沒碰時的數字）
 
 #if ARDUINO_USB_MODE
@@ -11,7 +11,7 @@
 #include "USB.h"
 #include "USBMIDI.h"
 
-USBMIDI MIDI("BananaMIDI");
+USBMIDI MIDI("TouchMIDI");
 
 const int PINS[]  = {D0, D1, D2, D3, D4, D5};
 const int NOTES[] = {60, 62, 64, 67, 69, 72};   // Do Re Mi Sol La 高音Do，想換音就改這裡

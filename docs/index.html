@@ -2,14 +2,14 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>觸碰自然 玩轉科技：香蕉 MIDI 鍵盤</title>
+<title>觸碰自然 玩轉科技：水果／導電物 MIDI 鍵盤</title>
 <link rel="stylesheet" href="kit.css">
 </head>
 <body>
 <main>
   <div class="eyebrow">觸碰自然 玩轉科技</div>
-  <h1>香蕉 MIDI 鍵盤</h1>
-  <p class="lead">用 Seeed XIAO ESP32-S3 把香蕉、葉子、鋁箔變成琴鍵。請用 Chrome 或 Edge 打開這頁。</p>
+  <h1>水果／導電物 MIDI 鍵盤</h1>
+  <p class="lead">用 Seeed XIAO ESP32-S3 把水果、葉子、鋁箔這些導電物變成琴鍵。請用 Chrome 或 Edge 打開這頁。</p>
   <ul class="steps">
     <li><a href="#s0"><span>00</span>IDE 設定</a></li>
     <li><a href="#s1"><span>01</span>LED 閃</a></li>
@@ -42,17 +42,18 @@
   <div class="card" data-sketch="01_blink">
     <p>照下面的圖把 LED 接到 <b>D10</b>：D10 那排插 <b>100 Ω 電阻</b>，LED 長腳跟電阻同排，短腳接回 <b>GND</b>（USB 朝上時右排第 2 格）。插反只是不亮，轉過來就好。</p>
     <img src="img/breadboard-basics.svg" alt="麵包板內部：同一排五個孔相通，中間的溝左右不通">
-    <img src="img/breadboard-led.svg" alt="麵包板接法：D10 那排接電阻到空排，LED 長腳同排、短腳下一排，跳線接回 GND，D0 接香蕉">
+    <img src="img/breadboard-led.svg?v=2" alt="麵包板接法：D10 那排接電阻到空排，LED 長腳同排、短腳下一排，跳線接回 GND">
     <p style="margin-top:24px">複製程式貼進 Arduino IDE，按「上傳」（→ 箭頭）。LED 一閃一閃就成功了。想換腳位，改程式最上面的 <code>LED_PIN</code>。</p>
   </div>
 
   <h2 id="s2"><span class="num">02</span>看一個腳的數字</h2>
   <div class="card" data-sketch="02_touch_read">
-    <p>香蕉用鱷魚夾線接 <b>D0</b>（上面圖裡的 ④）。上傳後按 Arduino IDE 右上角的<b>放大鏡</b>（序列埠監控窗）看數字，旁邊的波形圖示可以看成曲線。</p>
-    <p>記下兩個數字：<b>手沒碰時</b>大約多少、<b>摸著香蕉時</b>變成多少。下一步要用。</p>
+    <p>水果／導電物用鱷魚夾線接 <b>D0</b>（下圖 ④），LED 不用拔。上傳後按 Arduino IDE 右上角的<b>放大鏡</b>（序列埠監控窗）看數字，旁邊的波形圖示可以看成曲線。</p>
+    <img src="img/breadboard-touch.svg" alt="鱷魚夾線的杜邦頭插 D0 那排，夾子夾水果或導電物；LED 和電阻照 STEP 01 不動">
+    <p>記下兩個數字：<b>手沒碰時</b>大約多少、<b>摸著水果／導電物時</b>變成多少。下一步要用。</p>
   </div>
 
-  <h2 id="s3"><span class="num">03</span>摸香蕉，LED 亮</h2>
+  <h2 id="s3"><span class="num">03</span>摸水果／導電物，LED 亮</h2>
   <div class="card" data-sketch="03_touch_led">
     <p>把程式裡的 <code>THRESHOLD</code>（門檻）改成剛剛兩個數字的<b>中間</b>，再上傳。例：沒碰約 30000、摸著約 60000 → 設 45000。</p>
     <p>LED 一直亮 → 門檻改大；摸了不亮 → 門檻改小。</p>
@@ -82,7 +83,7 @@
       <li>換一條 USB 線（有些線只能充電）。</li>
       <li>還是不行：<b>按住板子上的 B（BOOT）不放 → 按一下 R（RESET）→ 放開 B</b>，
         在「工具 → 連接埠」重選新出現的 COM，再按上傳。上傳完按一下 R。</li>
-      <li>板子在跑摸香蕉的程式時，有時候不會自動進燒錄模式。從 STEP 02 之後如果每次都卡住，就每次都用上面的 B＋R 上傳，這是正常的。</li>
+      <li>板子在跑觸控程式時，有時候不會自動進燒錄模式。從 STEP 02 之後如果每次都卡住，就每次都用上面的 B＋R 上傳，這是正常的。</li>
     </ol>
   </div>
 </main>

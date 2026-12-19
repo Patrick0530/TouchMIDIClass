@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS, OUT = ROOT / 'docs', ROOT / 'dist' / 'TouchMIDI-kit.zip'
 TOP = 'TouchMIDI-kit'
 
-README = """香蕉 MIDI 鍵盤：學員材料
+README = """水果／導電物 MIDI 鍵盤：學員材料
 ==========================
 
 firmware/   五支 Arduino 程式，每個資料夾就是一個專案
@@ -30,8 +30,8 @@ web/        網頁（用 Chrome 或 Edge 打開 web/index.html）
 檔案 → 開啟 → firmware/01_blink/01_blink.ino → 按上傳（→ 箭頭）。LED 閃就成功了。
 依序：
   01_blink         LED 閃（D10 → 100 Ω → LED 長腳，短腳 → GND）
-  02_touch_read    看一個腳的數字（D0 接香蕉，開序列埠監控窗）
-  03_touch_led     摸香蕉 LED 亮（THRESHOLD 改成 02 量到的中間值）
+  02_touch_read    看一個腳的數字（D0 接水果／導電物，開序列埠監控窗）
+  03_touch_led     摸水果／導電物 LED 亮（THRESHOLD 改成 02 量到的中間值）
   04_touch_serial  看六個數字、摸了出聲（配網頁 STEP 04、05）
   05_touch_midi    MIDI 鍵盤，電腦會看到 BananaMIDI（配網頁 STEP 06）
 燒不進去：按住 B（BOOT）→ 按一下 R（RESET）→ 放開 B，重選連接埠再上傳，上傳完按一下 R。

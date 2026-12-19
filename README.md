@@ -1,6 +1,6 @@
-# TouchMIDIClass：香蕉 MIDI 鍵盤
+# TouchMIDIClass：水果／導電物 MIDI 鍵盤
 
-用 Seeed XIAO ESP32-S3 把香蕉、葉子、鋁箔變成琴鍵：摸一下 LED 就亮，網頁會發出聲音，最後板子變成電腦認得的 USB MIDI 鍵盤。
+用 Seeed XIAO ESP32-S3 把水果、葉子、鋁箔這些導電物變成琴鍵：摸一下 LED 就亮，網頁會發出聲音，最後板子變成電腦認得的 USB MIDI 鍵盤。
 這是給 12 歲以上初學者的電子工作坊教材，第一次用在 2026-12-20 新竹縣政府文化局「觸碰自然 玩轉科技」工作坊。
 
 ## 直接用網頁
@@ -23,7 +23,7 @@
 | 00 Arduino IDE 設定 | | `index.html` |
 | 01 第一次燒錄：LED 閃 | `01_blink` | |
 | 02 看一個腳的數字 | `02_touch_read` | Arduino 序列埠監控窗 |
-| 03 摸香蕉，LED 亮（自己設門檻） | `03_touch_led` | |
+| 03 摸水果／導電物，LED 亮（自己設門檻） | `03_touch_led` | |
 | 04 看六個數字 | `04_touch_serial` | `touch-scope.html` |
 | 05 摸了出聲 | `04_touch_serial`（不用重燒） | `touch-sound.html` |
 | 06 MIDI 鍵盤 | `05_touch_midi` | `midi-sound.html` |
@@ -37,7 +37,7 @@
 - 小麵包板（SYB-170：17 排、沒有電源排）
 - 公對公杜邦線、杜邦頭轉鱷魚夾線
 - 5mm LED 一顆＋100 Ω 1/4 W 電阻一顆（棕黑棕金）
-- 香蕉、葉子、鋁箔，或任何會導電的東西
+- 水果、葉子、鋁箔，或任何會導電的東西
 
 ## Arduino IDE 設定（設一次，每支程式都不用再改）
 
@@ -58,7 +58,7 @@ Upload Mode 和 Core 0 沒設好的話，重燒時會找不到 COM，MIDI 用久
 
 - 觸控腳：D0–D5 接素材（這塊板子能觸控的腳是 D0–D5、D8–D10）。
 - LED（STEP 01、03）：D10 → 100 Ω 電阻 → LED 長腳，LED 短腳 → GND（USB 朝上時右排第 2 格）。插反只是不亮，轉過來就好。
-  麵包板接法見 `docs/img/breadboard-led.svg`。
+  麵包板接法見 `docs/img/breadboard-led.svg`（LED）、`breadboard-touch.svg`（加上 D0 的鱷魚夾線）。
 - MIDI：裝置名稱 `BananaMIDI`，D0–D5 是 Do Re Mi Sol La 高音Do（音符 60 62 64 67 69 72），channel 1。
 - 判斷摸到：STEP 03 用自己量到的門檻（`THRESHOLD`）；STEP 04 之後的網頁和 MIDI 程式自動量「沒碰時」，比它大 10% 算摸到。按 RESET 後的一秒手不要碰。
 

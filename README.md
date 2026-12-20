@@ -103,6 +103,12 @@ MIDI 不傳聲音，只傳「按了第幾號鍵」。號碼和音的對照（粗
 
 `python tools/make_kit.py` 會產生 `dist/TouchMIDI-kit.zip`（firmware、web、README.txt），可以放隨身碟發給學員，現場沒網路也能用。
 
+## 簡報
+
+[slides/2026-12-20_電子電路的世界_新竹電子工作坊.pdf](slides/2026-12-20_電子電路的世界_新竹電子工作坊.pdf)：2026-12-20 新竹縣政府文化局「觸碰自然 玩轉科技」講座＋工作坊用的簡報（165 頁）。
+
 ## 授權
 
-MIT License，見 [LICENSE](LICENSE)。可以自由使用、修改、拿去開課，保留版權聲明就好。
+程式和網頁（docs/、tools/）是 MIT License，見 [LICENSE](LICENSE)。可以自由使用、修改、拿去開課，保留版權聲明就好。
+
+簡報 PDF 不適用 MIT：裡面的作品照片、產品照片、商標和圖表版權屬原作者／原公司，只供學習參考，請勿另作他用。Wikimedia Commons 的圖依頁面上標的作者和授權使用。
